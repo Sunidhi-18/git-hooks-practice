@@ -1,3 +1,3 @@
 def greet(name):
-    return f"Hello, {name}"
+    return f"Namaste, {name}"
 print(greet("CCE 5001"))
