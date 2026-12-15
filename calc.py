@@ -6,3 +6,6 @@ def power(a, b):
 
 def modulo(a, b):
     return a % b
+
+def percent(part, whole):
+    return part / whole * 100
