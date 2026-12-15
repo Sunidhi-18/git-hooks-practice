@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Check the first line of the commit message.
+pattern='^(feat|fix|docs|style|refactor|test|chore|ci|build|perf|revert)(\([a-z0-9-]+\))?!?: [a-z](.*[^.])?$'
+
+first_line=$(head -n 1 "$1" | tr -d '\r')
+
+if ! echo "$first_line" | grep -Eq "$pattern"; then
+  echo "commit-msg: \"$first_line\" does not follow our commit rules."
+  echo "Format: type(scope): subject"
+  echo "Subject: starts with a lower-case letter, no full stop at the end"
+  exit 1
+fi
