@@ -1,5 +1,5 @@
 def divide(a, b):
-    return round(a / b, 2)
+    return round(a / b, 2) if b != 0 else None
 
 def power(a, b):
     return a ** b
