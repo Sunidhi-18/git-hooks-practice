@@ -4,6 +4,9 @@
 pattern='^(feat|fix|docs|style|refactor|test|chore|ci|build|perf|revert)(\([a-z0-9-]+\))?!?: [a-z](.*[^.])?$'
 
 first_line=$(head -n 1 "$1" | tr -d '\r')
+case "$first_line" in
+  "Merge "*|"Revert "*) exit 0 ;;
+esac
 
 if ! echo "$first_line" | grep -Eq "$pattern"; then
   echo "commit-msg: \"$first_line\" does not follow our commit rules."
